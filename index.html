@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sistema de Chamados — Suporte de TI</title>
+<meta name="description" content="Projeto de estudo: sistema de chamados de suporte de TI com inventário de equipamentos, em HTML, CSS e JavaScript.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="topo">
+  <h1>Sistema de Chamados — Suporte de TI</h1>
+  <p>Projeto de estudo e portfólio, com dados fictícios. Os dados ficam salvos no seu navegador (localStorage).</p>
+</header>
+
+<main>
+  <section aria-labelledby="titulo-dashboard">
+    <h2 id="titulo-dashboard">Resumo</h2>
+    <div class="cards">
+      <div class="card"><span class="numero" id="count-abertos">0</span><span>Chamados abertos</span></div>
+      <div class="card"><span class="numero" id="count-atendimento">0</span><span>Em atendimento</span></div>
+      <div class="card"><span class="numero" id="count-resolvidos">0</span><span>Resolvidos</span></div>
+      <div class="card"><span class="numero" id="count-equipamentos">0</span><span>Equipamentos cadastrados</span></div>
+    </div>
+  </section>
+
+  <section aria-labelledby="titulo-novo-chamado">
+    <h2 id="titulo-novo-chamado">Novo chamado</h2>
+    <form id="form-chamado">
+      <div>
+        <label for="ch-titulo">Título do problema</label>
+        <input id="ch-titulo" name="titulo" type="text" required placeholder="Ex.: Computador não liga">
+      </div>
+      <div>
+        <label for="ch-solicitante">Solicitante</label>
+        <input id="ch-solicitante" name="solicitante" type="text" required placeholder="Nome fictício">
+      </div>
+      <div>
+        <label for="ch-categoria">Categoria</label>
+        <select id="ch-categoria" name="categoria" required>
+          <option value="hardware">Hardware</option>
+          <option value="software">Software</option>
+          <option value="rede">Rede</option>
+          <option value="impressora">Impressora</option>
+          <option value="acesso">Acesso / senha</option>
+        </select>
+      </div>
+      <div>
+        <label for="ch-prioridade">Prioridade</label>
+        <select id="ch-prioridade" name="prioridade" required>
+          <option value="baixa">Baixa</option>
+          <option value="media">Média</option>
+          <option value="alta">Alta</option>
+        </select>
+      </div>
+      <div class="largo">
+        <label for="ch-descricao">Descrição</label>
+        <textarea id="ch-descricao" name="descricao" rows="3" placeholder="Descreva o sintoma, desde quando acontece e o que já foi tentado"></textarea>
+      </div>
+      <button type="submit">Abrir chamado</button>
+    </form>
+  </section>
+
+  <section aria-labelledby="titulo-chamados">
+    <h2 id="titulo-chamados">Chamados</h2>
+    <div class="filtros">
+      <div>
+        <label for="filtro-busca">Buscar</label>
+        <input id="filtro-busca" type="search" placeholder="Título, solicitante ou descrição">
+      </div>
+      <div>
+        <label for="filtro-status">Status</label>
+        <select id="filtro-status">
+          <option value="">Todos</option>
+          <option value="aberto">Aberto</option>
+          <option value="atendimento">Em atendimento</option>
+          <option value="resolvido">Resolvido</option>
+        </select>
+      </div>
+      <div>
+        <label for="filtro-prioridade">Prioridade</label>
+        <select id="filtro-prioridade">
+          <option value="">Todas</option>
+          <option value="baixa">Baixa</option>
+          <option value="media">Média</option>
+          <option value="alta">Alta</option>
+        </select>
+      </div>
+      <button type="button" id="btn-exemplos" class="secundario">Restaurar dados de exemplo</button>
+    </div>
+    <p id="chamados-vazio" class="vazio" hidden>Nenhum chamado encontrado com esses filtros.</p>
+    <ul id="lista-chamados" class="lista"></ul>
+  </section>
+
+  <section aria-labelledby="titulo-inventario">
+    <h2 id="titulo-inventario">Inventário de equipamentos</h2>
+    <form id="form-equipamento">
+      <div>
+        <label for="eq-tipo">Tipo</label>
+        <select id="eq-tipo" name="tipo" required>
+          <option value="Computador">Computador</option>
+          <option value="Notebook">Notebook</option>
+          <option value="Monitor">Monitor</option>
+          <option value="Impressora">Impressora</option>
+          <option value="Rede">Equipamento de rede</option>
+          <option value="Outro">Outro</option>
+        </select>
+      </div>
+      <div>
+        <label for="eq-modelo">Marca / modelo</label>
+        <input id="eq-modelo" name="modelo" type="text" required placeholder="Ex.: Dell OptiPlex 3080">
+      </div>
+      <div>
+        <label for="eq-patrimonio">Patrimônio</label>
+        <input id="eq-patrimonio" name="patrimonio" type="text" required placeholder="Ex.: PAT-0001">
+      </div>
+      <div>
+        <label for="eq-setor">Setor</label>
+        <input id="eq-setor" name="setor" type="text" required placeholder="Ex.: Administrativo">
+      </div>
+      <div>
+        <label for="eq-status">Status</label>
+        <select id="eq-status" name="status" required>
+          <option value="Em uso">Em uso</option>
+          <option value="Estoque">Estoque</option>
+          <option value="Manutenção">Manutenção</option>
+        </select>
+      </div>
+      <button type="submit">Cadastrar equipamento</button>
+    </form>
+    <p id="equipamentos-vazio" class="vazio" hidden>Nenhum equipamento cadastrado.</p>
+    <ul id="lista-equipamentos" class="lista"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Feito por José Idelfonso Xavier Firmino — motorista de ônibus em transição para tecnologia.
+  <a href="https://josefirmino6637-bit.github.io/meu-primeiro-projeto-web/">Portfólio</a> ·
+  <a href="https://www.linkedin.com/in/jose-firmino-157981337">LinkedIn</a></p>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
