@@ -1,5 +1,7 @@
 # Sistema de Chamados — Suporte de TI
 
+![Tela do projeto](docs/screenshot.svg)
+
 Projeto de estudo e portfólio de José Idelfonso Xavier Firmino — motorista de ônibus em transição para tecnologia, Tecnólogo em Análise e Desenvolvimento de Sistemas pela UNISAN, buscando a primeira oportunidade em Suporte Técnico ou Infraestrutura de TI (ainda sem experiência profissional na área).
 
 Sistema web simples para registrar chamados de suporte técnico e o inventário de equipamentos de uma empresa fictícia. **Todos os dados de exemplo são fictícios** e ficam salvos apenas no navegador de quem abre a página (localStorage) — não há servidor nem banco de dados.
