@@ -219,3 +219,19 @@ document.addEventListener("click", function (evento) {
 });
 
 renderTudo();
+
+// Tema claro/escuro: a pessoa escolhe e fica salvo no navegador
+(function () {
+  var btn = document.getElementById("btn-tema");
+  if (!btn) return;
+  function aplicar(claro) {
+    document.body.classList.toggle("claro", claro);
+    btn.textContent = claro ? "🌙 Tema escuro" : "☀️ Tema claro";
+  }
+  aplicar(localStorage.getItem("tema-chamados") === "claro");
+  btn.addEventListener("click", function () {
+    var claro = !document.body.classList.contains("claro");
+    localStorage.setItem("tema-chamados", claro ? "claro" : "escuro");
+    aplicar(claro);
+  });
+})();
