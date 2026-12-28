@@ -1,5 +1,7 @@
 # Sistema de Chamados — Suporte de TI
 
+![Tela do projeto](print-tela.png)
+
 ![Tela do projeto](docs/screenshot.svg)
 
 Projeto de estudo e portfólio de José Idelfonso Xavier Firmino — motorista de ônibus em transição para tecnologia, Tecnólogo em Análise e Desenvolvimento de Sistemas pela UNISAN, buscando a primeira oportunidade em Suporte Técnico ou Infraestrutura de TI (ainda sem experiência profissional na área).
