@@ -35,3 +35,19 @@ button.acao{padding:7px 12px;font-size:.9rem}
 .vazio{color:var(--muted)}
 footer{text-align:center;padding:10px 16px 30px;color:var(--muted)}
 footer a{color:var(--azul2)}
+
+/* Visual novo: painel escuro */
+body{background:#0b1220;color:#e5edf7}
+.topo{padding:44px 20px}
+.topo h1{font-size:2.2rem}
+section{background:#111c30;border-color:#243650;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+h2{color:#7dd3fc}
+.card{background:#0f2a4d;border-color:#2563eb}
+.card .numero{color:#fff;font-size:2.5rem}
+.card span:last-child{color:#bfdbfe}
+label{color:#dbeafe}
+input,select,textarea{background:#0b1220;color:#f8fafc;border-color:#33527a}
+.item{background:#0f1b2e;border-color:#243650;border-left-color:#38bdf8}
+.meta,.vazio{color:#a8bdd6}
+footer{color:#a8bdd6}
+footer a{color:#7dd3fc}
